@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azure Suites - Hotel Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a3a52;
+            --primary-light: #2d5f7f;
+            --accent: #d4af37;
+            --accent-light: #e8c968;
+            --bg-dark: #0f1c2e;
+            --bg-light: #f8f6f3;
+            --text-dark: #1a1a1a;
+            --text-light: #ffffff;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--text-light);
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo::before {
+            content: '◆';
+            color: var(--accent);
+            font-size: 1.5rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-menu a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 400;
+            transition: color 0.3s ease;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-menu a:hover {
+            color: var(--accent-light);
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Dashboard Grid */
+        .dashboard {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+            height: fit-content;
+            position: sticky;
+            top: 120px;
+        }
+
+        .sidebar h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 0.5rem;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-menu button {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            background: transparent;
+            border: none;
+            border-radius: 10px;
+            text-align: left;
+            cursor: pointer;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+            font-weight: 400;
+        }
+
+        .sidebar-menu button:hover {
+            background: var(--bg-light);
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .sidebar-menu button.active {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            font-weight: 500;
+        }
+
+        /* Main Content */
+        .main-content {
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent) 0%, var(--accent-light) 100%);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Content Cards */
+        .content-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 2rem;
+        }
+
+        .content-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        /* Forms */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 0.9rem 1.2rem;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            font-family: 'Lato', sans-serif;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26, 58, 82, 0.1);
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.9rem 2rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-accent {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .btn-accent:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-secondary {
+            background: var(--bg-light);
+            color: var(--text-dark);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border);
+        }
+
+        /* Tables */
+        .table-container {
+            overflow-x: auto;
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        thead {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+        }
+
+        th {
+            padding: 1.2rem;
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        td {
+            padding: 1.2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        tbody tr {
+            transition: background 0.2s ease;
+        }
+
+        tbody tr:hover {
+            background: var(--bg-light);
+        }
+
+        /* Status Badges */
+        .badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-available {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+
+        .badge-occupied {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+        }
+
+        .badge-maintenance {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+        }
+
+        .badge-confirmed {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+
+        .badge-pending {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+        }
+
+        .badge-cancelled {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+        }
+
+        /* Action Buttons */
+        .action-btns {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .action-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .action-btn-edit {
+            background: rgba(26, 58, 82, 0.1);
+            color: var(--primary);
+        }
+
+        .action-btn-delete {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalSlideIn 0.3s ease;
+            box-shadow: var(--shadow-lg);
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .modal-header h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+        }
+
+        .modal-close {
+            background: transparent;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: color 0.3s ease;
+        }
+
+        .modal-close:hover {
+            color: var(--danger);
+        }
+
+        /* Room Cards */
+        .room-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .room-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .room-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .room-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            position: relative;
+        }
+
+        .room-status-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+        }
+
+        .room-details {
+            padding: 1.5rem;
+        }
+
+        .room-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .room-type {
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .room-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .room-price span {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        /* Filters */
+        .filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.7rem 1.5rem;
+            border: 2px solid var(--border);
+            background: white;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Reports */
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .chart-container {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .chart-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">Azure Suites</div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#dashboard">Dashboard</a></li>
+                    <li><a href="#rooms">Rooms</a></li>
+                    <li><a href="#bookings">Bookings</a></li>
+                    <li><a href="#reports">Reports</a></li>
+                </ul>
+            </nav>
+            <div class="user-profile">
+                <div class="user-avatar">AM</div>
+                <span>Admin Manager</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <div class="dashboard">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <h3>Management</h3>
+                <ul class="sidebar-menu">
+                    <li><button class="active" onclick="showSection('overview')">📊 Overview</button></li>
+                    <li><button onclick="showSection('rooms')">🏨 Room Management</button></li>
+                    <li><button onclick="showSection('bookings')">📅 Reservations</button></li>
+                    <li><button onclick="showSection('guests')">👥 Guest Directory</button></li>
+                    <li><button onclick="showSection('staff')">👔 Staff Management</button></li>
+                    <li><button onclick="showSection('billing')">💰 Billing & Payments</button></li>
+                    <li><button onclick="showSection('reports')">📈 Reports & Analytics</button></li>
+                    <li><button onclick="showSection('settings')">⚙️ Settings</button></li>
+                </ul>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Overview Section -->
+                <section id="overview" class="section active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: rgba(26, 58, 82, 0.1); color: var(--primary);">🏨</div>
+                            <div class="stat-value">85%</div>
+                            <div class="stat-label">Occupancy Rate</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: rgba(212, 175, 55, 0.1); color: var(--accent);">📅</div>
+                            <div class="stat-value">42</div>
+                            <div class="stat-label">Active Bookings</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: rgba(16, 185, 129, 0.1); color: var(--success);">✓</div>
+                            <div class="stat-value">12</div>
+                            <div class="stat-label">Check-ins Today</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: rgba(245, 158, 11, 0.1); color: var(--warning);">💰</div>
+                            <div class="stat-value">$45.2K</div>
+                            <div class="stat-label">Revenue This Month</div>
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <h2>🎯 Today's Schedule</h2>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Time</th>
+                                        <th>Guest Name</th>
+                                        <th>Room</th>
+                                        <th>Action</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>10:00 AM</td>
+                                        <td>James Richardson</td>
+                                        <td>Suite 401</td>
+                                        <td>Check-in</td>
+                                        <td><span class="badge badge-pending">Pending</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>11:30 AM</td>
+                                        <td>Sarah Mitchell</td>
+                                        <td>Deluxe 205</td>
+                                        <td>Check-out</td>
+                                        <td><span class="badge badge-confirmed">Confirmed</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>02:00 PM</td>
+                                        <td>David Chen</td>
+                                        <td>Standard 102</td>
+                                        <td>Check-in</td>
+                                        <td><span class="badge badge-confirmed">Confirmed</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <h2>📢 Quick Actions</h2>
+                        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                            <button class="btn btn-primary" onclick="openModal('newBooking')">+ New Booking</button>
+                            <button class="btn btn-accent">Quick Check-in</button>
+                            <button class="btn btn-secondary">View All Rooms</button>
+                            <button class="btn btn-secondary">Generate Report</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Room Management Section -->
+                <section id="rooms" class="section">
+                    <div class="content-card">
+                        <h2>🏨 Room Management</h2>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                            <div class="filters">
+                                <button class="filter-btn active" onclick="filterRooms('all')">All Rooms</button>
+                                <button class="filter-btn" onclick="filterRooms('available')">Available</button>
+                                <button class="filter-btn" onclick="filterRooms('occupied')">Occupied</button>
+                                <button class="filter-btn" onclick="filterRooms('maintenance')">Maintenance</button>
+                            </div>
+                            <button class="btn btn-primary" onclick="openModal('addRoom')">+ Add Room</button>
+                        </div>
+
+                        <div class="room-grid">
+                            <div class="room-card" data-status="available">
+                                <div class="room-image">
+                                    🛏️
+                                    <span class="room-status-badge badge badge-available">Available</span>
+                                </div>
+                                <div class="room-details">
+                                    <div class="room-number">Room 101</div>
+                                    <div class="room-type">Deluxe Suite</div>
+                                    <div class="room-price">$250 <span>/night</span></div>
+                                    <div class="action-btns">
+                                        <button class="action-btn action-btn-edit">Edit</button>
+                                        <button class="action-btn action-btn-delete">Delete</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="room-card" data-status="occupied">
+                                <div class="room-image">
+                                    🛏️
+                                    <span class="room-status-badge badge badge-occupied">Occupied</span>
+                                </div>
+                                <div class="room-details">
+                                    <div class="room-number">Room 205</div>
+                                    <div class="room-type">Executive Suite</div>
+                                    <div class="room-price">$350 <span>/night</span></div>
+                                    <div class="action-btns">
+                                        <button class="action-btn action-btn-edit">Edit</button>
+                                        <button class="action-btn action-btn-delete">Delete</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="room-card" data-status="available">
+                                <div class="room-image">
+                                    🛏️
+                                    <span class="room-status-badge badge badge-available">Available</span>
+                                </div>
+                                <div class="room-details">
+                                    <div class="room-number">Room 102</div>
+                                    <div class="room-type">Standard Room</div>
+                                    <div class="room-price">$150 <span>/night</span></div>
+                                    <div class="action-btns">
+                                        <button class="action-btn action-btn-edit">Edit</button>
+                                        <button class="action-btn action-btn-delete">Delete</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="room-card" data-status="maintenance">
+                                <div class="room-image">
+                                    🛏️
+                                    <span class="room-status-badge badge badge-maintenance">Maintenance</span>
+                                </div>
+                                <div class="room-details">
+                                    <div class="room-number">Room 301</div>
+                                    <div class="room-type">Presidential Suite</div>
+                                    <div class="room-price">$500 <span>/night</span></div>
+                                    <div class="action-btns">
+                                        <button class="action-btn action-btn-edit">Edit</button>
+                                        <button class="action-btn action-btn-delete">Delete</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="room-card" data-status="available">
+                                <div class="room-image">
+                                    🛏️
+                                    <span class="room-status-badge badge badge-available">Available</span>
+                                </div>
+                                <div class="room-details">
+                                    <div class="room-number">Room 103</div>
+                                    <div class="room-type">Standard Room</div>
+                                    <div class="room-price">$150 <span>/night</span></div>
+                                    <div class="action-btns">
+                                        <button class="action-btn action-btn-edit">Edit</button>
+                                        <button class="action-btn action-btn-delete">Delete</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="room-card" data-status="occupied">
+                                <div class="room-image">
+                                    🛏️
+                                    <span class="room-status-badge badge badge-occupied">Occupied</span>
+                                </div>
+                                <div class="room-details">
+                                    <div class="room-number">Room 401</div>
+                                    <div class="room-type">Royal Suite</div>
+                                    <div class="room-price">$450 <span>/night</span></div>
+                                    <div class="action-btns">
+                                        <button class="action-btn action-btn-edit">Edit</button>
+                                        <button class="action-btn action-btn-delete">Delete</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Bookings Section -->
+                <section id="bookings" class="section">
+                    <div class="content-card">
+                        <h2>📅 Reservation Management</h2>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1.5rem;">
+                            <div class="filters">
+                                <button class="filter-btn active">All Bookings</button>
+                                <button class="filter-btn">Confirmed</button>
+                                <button class="filter-btn">Pending</button>
+                                <button class="filter-btn">Cancelled</button>
+                            </div>
+                            <button class="btn btn-primary" onclick="openModal('newBooking')">+ New Booking</button>
+                        </div>
+
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Booking ID</th>
+                                        <th>Guest Name</th>
+                                        <th>Room</th>
+                                        <th>Check-in</th>
+                                        <th>Check-out</th>
+                                        <th>Total</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>#BK-2401</td>
+                                        <td>Emma Thompson</td>
+                                        <td>Deluxe 205</td>
+                                        <td>Feb 08, 2026</td>
+                                        <td>Feb 12, 2026</td>
+                                        <td>$1,400</td>
+                                        <td><span class="badge badge-confirmed">Confirmed</span></td>
+                                        <td>
+                                            <div class="action-btns">
+                                                <button class="action-btn action-btn-edit">View</button>
+                                                <button class="action-btn action-btn-delete">Cancel</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>#BK-2402</td>
+                                        <td>Michael Chen</td>
+                                        <td>Suite 401</td>
+                                        <td>Feb 10, 2026</td>
+                                        <td>Feb 15, 2026</td>
+                                        <td>$2,250</td>
+                                        <td><span class="badge badge-pending">Pending</span></td>
+                                        <td>
+                                            <div class="action-btns">
+                                                <button class="action-btn action-btn-edit">View</button>
+                                                <button class="action-btn action-btn-delete">Cancel</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>#BK-2403</td>
+                                        <td>Sophia Williams</td>
+                                        <td>Standard 102</td>
+                                        <td>Feb 07, 2026</td>
+                                        <td>Feb 09, 2026</td>
+                                        <td>$300</td>
+                                        <td><span class="badge badge-confirmed">Confirmed</span></td>
+                                        <td>
+                                            <div class="action-btns">
+                                                <button class="action-btn action-btn-edit">View</button>
+                                                <button class="action-btn action-btn-delete">Cancel</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>#BK-2404</td>
+                                        <td>Robert Martinez</td>
+                                        <td>Executive 305</td>
+                                        <td>Feb 14, 2026</td>
+                                        <td>Feb 20, 2026</td>
+                                        <td>$2,100</td>
+                                        <td><span class="badge badge-confirmed">Confirmed</span></td>
+                                        <td>
+                                            <div class="action-btns">
+                                                <button class="action-btn action-btn-edit">View</button>
+                                                <button class="action-btn action-btn-delete">Cancel</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Guests Section -->
+                <section id="guests" class="section">
+                    <div class="content-card">
+                        <h2>👥 Guest Directory</h2>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1.5rem;">
+                            <input type="text" placeholder="Search guests..." style="padding: 0.9rem 1.2rem; border: 2px solid var(--border); border-radius: 10px; width: 300px;">
+                            <button class="btn btn-primary">+ Add Guest</button>
+                        </div>
+
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Guest ID</th>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Phone</th>
+                                        <th>Total Stays</th>
+                                        <th>Last Visit</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>#G-1001</td>
+                                        <td>Emma Thompson</td>
+                                        <td>emma.t@email.com</td>
+                                        <td>+1 234-567-8901</td>
+                                        <td>8</td>
+                                        <td>Jan 15, 2026</td>
+                                        <td>
+                                            <div class="action-btns">
+                                                <button class="action-btn action-btn-edit">Edit</button>
+                                                <button class="action-btn action-btn-delete">Delete</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>#G-1002</td>
+                                        <td>Michael Chen</td>
+                                        <td>m.chen@email.com</td>
+                                        <td>+1 234-567-8902</td>
+                                        <td>3</td>
+                                        <td>Dec 20, 2025</td>
+                                        <td>
+                                            <div class="action-btns">
+                                                <button class="action-btn action-btn-edit">Edit</button>
+                                                <button class="action-btn action-btn-delete">Delete</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>#G-1003</td>
+                                        <td>Sophia Williams</td>
+                                        <td>sophia.w@email.com</td>
+                                        <td>+1 234-567-8903</td>
+                                        <td>12</td>
+                                        <td>Feb 01, 2026</td>
+                                        <td>
+                                            <div class="action-btns">
+                                                <button class="action-btn action-btn-edit">Edit</button>
+                                                <button class="action-btn action-btn-delete">Delete</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Staff Section -->
+                <section id="staff" class="section">
+                    <div class="content-card">
+                        <h2>👔 Staff Management</h2>
+                        <button class="btn btn-primary" style="margin-bottom: 1.5rem;">+ Add Staff Member</button>
+
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Employee ID</th>
+                                        <th>Name</th>
+                                        <th>Position</th>
+                                        <th>Department</th>
+                                        <th>Shift</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>#E-5001</td>
+                                        <td>John Davidson</td>
+                                        <td>Front Desk Manager</td>
+                                        <td>Reception</td>
+                                        <td>Morning</td>
+                                        <td><span class="badge badge-available">Active</span></td>
+                                        <td>
+                                            <div class="action-btns">
+                                                <button class="action-btn action-btn-edit">Edit</button>
+                                                <button class="action-btn action-btn-delete">Remove</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>#E-5002</td>
+                                        <td>Maria Garcia</td>
+                                        <td>Housekeeping Supervisor</td>
+                                        <td>Housekeeping</td>
+                                        <td>Day</td>
+                                        <td><span class="badge badge-available">Active</span></td>
+                                        <td>
+                                            <div class="action-btns">
+                                                <button class="action-btn action-btn-edit">Edit</button>
+                                                <button class="action-btn action-btn-delete">Remove</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>#E-5003</td>
+                                        <td>David Lee</td>
+                                        <td>Maintenance Technician</td>
+                                        <td>Maintenance</td>
+                                        <td>Night</td>
+                                        <td><span class="badge badge-available">Active</span></td>
+                                        <td>
+                                            <div class="action-btns">
+                                                <button class="action-btn action-btn-edit">Edit</button>
+                                                <button class="action-btn action-btn-delete">Remove</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Billing Section -->
+                <section id="billing" class="section">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: rgba(16, 185, 129, 0.1); color: var(--success);">💵</div>
+                            <div class="stat-value">$125K</div>
+                            <div class="stat-label">Total Revenue (MTD)</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: rgba(212, 175, 55, 0.1); color: var(--accent);">⏳</div>
+                            <div class="stat-value">$8.5K</div>
+                            <div class="stat-label">Pending Payments</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: rgba(26, 58, 82, 0.1); color: var(--primary);">📊</div>
+                            <div class="stat-value">$312</div>
+                            <div class="stat-label">Average Daily Rate</div>
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <h2>💰 Recent Transactions</h2>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Transaction ID</th>
+                                        <th>Guest Name</th>
+                                        <th>Booking ID</th>
+                                        <th>Amount</th>
+                                        <th>Payment Method</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>#TX-7801</td>
+                                        <td>Emma Thompson</td>
+                                        <td>#BK-2401</td>
+                                        <td>$1,400</td>
+                                        <td>Credit Card</td>
+                                        <td>Feb 07, 2026</td>
+                                        <td><span class="badge badge-confirmed">Completed</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>#TX-7802</td>
+                                        <td>Michael Chen</td>
+                                        <td>#BK-2402</td>
+                                        <td>$2,250</td>
+                                        <td>Bank Transfer</td>
+                                        <td>Feb 07, 2026</td>
+                                        <td><span class="badge badge-pending">Pending</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>#TX-7803</td>
+                                        <td>Sophia Williams</td>
+                                        <td>#BK-2403</td>
+                                        <td>$300</td>
+                                        <td>Cash</td>
+                                        <td>Feb 06, 2026</td>
+                                        <td><span class="badge badge-confirmed">Completed</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Reports Section -->
+                <section id="reports" class="section">
+                    <div class="content-card">
+                        <h2>📈 Reports & Analytics</h2>
+                        
+                        <div class="report-grid">
+                            <div class="chart-container">
+                                <div class="chart-title">Monthly Revenue Trend</div>
+                                <div style="height: 250px; background: linear-gradient(to top, rgba(26, 58, 82, 0.1) 0%, transparent 100%); border-radius: 12px; display: flex; align-items: flex-end; justify-content: space-around; padding: 1rem;">
+                                    <div style="width: 40px; height: 60%; background: var(--primary); border-radius: 8px 8px 0 0;"></div>
+                                    <div style="width: 40px; height: 75%; background: var(--primary); border-radius: 8px 8px 0 0;"></div>
+                                    <div style="width: 40px; height: 85%; background: var(--accent); border-radius: 8px 8px 0 0;"></div>
+                                    <div style="width: 40px; height: 70%; background: var(--primary); border-radius: 8px 8px 0 0;"></div>
+                                    <div style="width: 40px; height: 90%; background: var(--primary); border-radius: 8px 8px 0 0;"></div>
+                                </div>
+                            </div>
+
+                            <div class="chart-container">
+                                <div class="chart-title">Occupancy Rate</div>
+                                <div style="height: 250px; display: flex; align-items: center; justify-content: center;">
+                                    <div style="width: 200px; height: 200px; border-radius: 50%; background: conic-gradient(var(--primary) 0% 85%, var(--border) 85% 100%); display: flex; align-items: center; justify-content: center;">
+                                        <div style="width: 140px; height: 140px; border-radius: 50%; background: white; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; font-weight: 700; color: var(--primary);">85%</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+                            <button class="btn btn-primary">Download PDF Report</button>
+                            <button class="btn btn-secondary">Export to Excel</button>
+                            <button class="btn btn-secondary">Email Report</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Settings Section -->
+                <section id="settings" class="section">
+                    <div class="content-card">
+                        <h2>⚙️ System Settings</h2>
+                        
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Hotel Name</label>
+                                <input type="text" value="Azure Suites">
+                            </div>
+                            <div class="form-group">
+                                <label>Contact Email</label>
+                                <input type="email" value="info@azuresuites.com">
+                            </div>
+                            <div class="form-group">
+                                <label>Phone Number</label>
+                                <input type="tel" value="+1 800-555-0100">
+                            </div>
+                            <div class="form-group">
+                                <label>Time Zone</label>
+                                <select>
+                                    <option>UTC-05:00 (EST)</option>
+                                    <option>UTC-08:00 (PST)</option>
+                                    <option>UTC+00:00 (GMT)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Currency</label>
+                                <select>
+                                    <option>USD - US Dollar</option>
+                                    <option>EUR - Euro</option>
+                                    <option>GBP - British Pound</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Check-in Time</label>
+                                <input type="time" value="15:00">
+                            </div>
+                            <div class="form-group">
+                                <label>Check-out Time</label>
+                                <input type="time" value="11:00">
+                            </div>
+                            <div class="form-group">
+                                <label>Tax Rate (%)</label>
+                                <input type="number" value="10">
+                            </div>
+                        </div>
+
+                        <button class="btn btn-primary" style="margin-top: 1.5rem;">Save Settings</button>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- New Booking Modal -->
+    <div id="newBooking" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create New Booking</h2>
+                <button class="modal-close" onclick="closeModal('newBooking')">&times;</button>
+            </div>
+            
+            <form id="bookingForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Guest Name *</label>
+                        <input type="text" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email *</label>
+                        <input type="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone *</label>
+                        <input type="tel" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Room Type *</label>
+                        <select required>
+                            <option value="">Select Room Type</option>
+                            <option>Standard Room</option>
+                            <option>Deluxe Suite</option>
+                            <option>Executive Suite</option>
+                            <option>Presidential Suite</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Check-in Date *</label>
+                        <input type="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Check-out Date *</label>
+                        <input type="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Number of Guests</label>
+                        <input type="number" min="1" value="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Payment Method</label>
+                        <select>
+                            <option>Credit Card</option>
+                            <option>Debit Card</option>
+                            <option>Cash</option>
+                            <option>Bank Transfer</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group" style="margin-top: 1rem;">
+                    <label>Special Requests</label>
+                    <textarea rows="3" placeholder="Any special requirements or preferences..."></textarea>
+                </div>
+
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button type="submit" class="btn btn-primary">Create Booking</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('newBooking')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Room Modal -->
+    <div id="addRoom" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Room</h2>
+                <button class="modal-close" onclick="closeModal('addRoom')">&times;</button>
+            </div>
+            
+            <form id="roomForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Room Number *</label>
+                        <input type="text" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Room Type *</label>
+                        <select required>
+                            <option value="">Select Type</option>
+                            <option>Standard Room</option>
+                            <option>Deluxe Suite</option>
+                            <option>Executive Suite</option>
+                            <option>Presidential Suite</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Floor</label>
+                        <input type="number" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Price per Night *</label>
+                        <input type="number" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Max Occupancy</label>
+                        <input type="number" min="1" value="2">
+                    </div>
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select>
+                            <option>Available</option>
+                            <option>Occupied</option>
+                            <option>Maintenance</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group" style="margin-top: 1rem;">
+                    <label>Amenities</label>
+                    <textarea rows="3" placeholder="WiFi, Air Conditioning, Mini Bar, etc..."></textarea>
+                </div>
+
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button type="submit" class="btn btn-primary">Add Room</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('addRoom')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Section Navigation
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Update sidebar menu
+            const menuButtons = document.querySelectorAll('.sidebar-menu button');
+            menuButtons.forEach(button => button.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        // Modal Functions
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // Close modal on outside click
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+            }
+        }
+
+        // Room Filtering
+        function filterRooms(status) {
+            const rooms = document.querySelectorAll('.room-card');
+            const filterBtns = document.querySelectorAll('.filters .filter-btn');
+            
+            // Update active filter button
+            filterBtns.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Filter rooms
+            rooms.forEach(room => {
+                if (status === 'all') {
+                    room.style.display = 'block';
+                } else {
+                    if (room.dataset.status === status) {
+                        room.style.display = 'block';
+                    } else {
+                        room.style.display = 'none';
+                    }
+                }
+            });
+        }
+
+        // Form Submissions
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Booking created successfully! 🎉');
+            closeModal('newBooking');
+            this.reset();
+        });
+
+        document.getElementById('roomForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Room added successfully! 🏨');
+            closeModal('addRoom');
+            this.reset();
+        });
+
+        // Add animation on page load
+        window.addEventListener('load', function() {
+            document.querySelector('.main-content').style.animation = 'fadeIn 0.6s ease';
+        });
+    </script>
+</body>
+</html>
